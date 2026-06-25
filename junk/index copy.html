@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Admin Shop</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/embed.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+        /* Jumia Orange Theme */
+        .bg-jumia-orange {
+            background-color: #f68b1e !important;
+        }
+        .text-jumia-orange {
+            color: #f68b1e !important;
+        }
+        .btn-jumia {
+            background-color: #f68b1e;
+            color: white;
+            font-weight: 500;
+        }
+        .btn-jumia:hover {
+            background-color: #e07b16;
+            color: white;
+        }
+        /* Header specific adjustments */
+        .top-banner {
+            background-color: #f1f1f2;
+            font-size: 12px;
+        }
+        .main-header {
+            background-color: #ffffff;
+            box-shadow: 0 4px 4px -4px rgba(0,0,0,0.1);
+        }
+        .nav-link-custom {
+            color: #000;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .nav-link-custom:hover {
+            color: #f68b1e;
+        }
+        /* Dropdown hover effects */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner py-1 border-bottom d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="text-muted"><i class="bi bi-star-fill text-jumia-orange me-1"></i> Only Quality Admin-Selected Products</span>
+            <div class="d-flex gap-3">
+                <a href="#" class="text-decoration-none text-muted small"><i class="bi bi-shield-check text-jumia-orange"></i> Jumia <span class="text-jumia-orange">Pay</span></a>
+                <a href="#" class="text-decoration-none text-muted small">Sell on Marketplace</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header sticky-top py-3">
+        <div class="container">
+            <div class="row align-items-center g-2">
+                
+                <div class="col-6 col-md-2 order-1">
+                    <a class="navbar-brand fs-3 fw-bold text-dark d-flex align-items-center" href="#">
+                        SHOP<span class="text-jumia-orange">ADMIN</span>
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 order-3 order-md-2">
+                    <form class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0 shadow-none" placeholder="Search products, brands and categories..." aria-label="Search">
+                        <button class="btn btn-jumia px-4" type="button">SEARCH</button>
+                    </form>
+                </div>
+
+                <div class="col-6 col-md-4 order-2 order-md-3 d-flex justify-content-end align-items-center gap-4">
+                    
+                    <div class="dropdown">
+                        <a class="nav-link-custom d-flex align-items-center gap-1 py-2" href="#" id="accountDropdown" role="button">
+                            <i class="bi bi-person fs-4"></i>
+                            <span class="d-none d-lg-inline">Hi, Admin</span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow mt-2" aria-labelledby="accountDropdown">
+                            <li><a class="dropdown-item py-2" href="#admin-dashboard"><i class="bi bi-speedometer2 me-2 text-jumia-orange"></i> Admin Dashboard</a></li>
+                            <li><a class="dropdown-item py-2" href="#add-product"><i class="bi bi-plus-circle me-2"></i> Post New Product</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="dropdown d-none d-sm-block">
+                        <a class="nav-link-custom d-flex align-items-center gap-1 py-2" href="#" id="helpDropdown" role="button">
+                            <i class="bi bi-question-circle fs-4"></i>
+                            <span class="d-none d-lg-inline">Help</span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow mt-2" aria-labelledby="helpDropdown">
+                            <li><a class="dropdown-item" href="#">Help Center</a></li>
+                            <li><a class="dropdown-item" href="#">Place & Track Order</a></li>
+                            <li><a class="dropdown-item" href="#">Order Cancellation</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="nav-link-custom d-flex align-items-center gap-2 position-relative py-2">
+                        <div class="position-relative">
+                            <i class="bi bi-cart3 fs-4"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-jumia-orange" style="font-size: 0.65rem;">
+                                0
+                            </span>
+                        </div>
+                        <span class="fw-bold d-none d-lg-inline">Cart</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5" style="min-height: 60vh;">
+        <div class="text-center text-muted py-5">
+            <h3>Header Loaded Successfully!</h3>
+            <p>Ready to build the main banner showcase and product grid.</p>
+        </div>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/pnotify@5.2.0/dist/iife/PNotify.min.js"></script>
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Test script to ensure everything is initialized fine
+        console.log("Header and layout plugins initialized.");
+    </script>
+</body>
+</html>

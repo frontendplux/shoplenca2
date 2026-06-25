@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumia Inspired E-Commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        /* Applying Google Font globally without custom styling layout */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-warning text-dark text-center py-1 small fw-bold shadow-sm">
+        <i class="bi bi-star-fill me-1"></i> Only Verified Admin Products. Free Delivery on Select Items!
+    </div>
+
+    <header class="bg-white sticky-top shadow-sm py-3">
+        <div class="container-xl">
+            <div class="row align-items-center gy-2">
+                
+                <div class="col-6 col-md-2 order-1">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark fw-bolder fs-3 tracking-tight">
+                        <span class="text-warning">SHOP</span>MART
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 order-3 order-md-2">
+                    <form class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="search" class="form-control bg-light border-start-0 ps-0 text-dark" placeholder="Search products, brands and categories..." aria-label="Search">
+                        <button class="btn btn-warning px-4 fw-bold text-white shadow-sm" type="submit">SEARCH</button>
+                    </form>
+                </div>
+
+                <div class="col-6 col-md-4 order-2 order-md-3 text-end d-flex align-items-center justify-content-end gap-3">
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle border-0 fw-medium d-flex align-items-center gap-1" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-fill-gear fs-5 text-warning"></i>
+                            <span class="d-none d-lg-inline">Admin Panel</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="adminDropdown">
+                            <li><h6 class="dropdown-header">Store Management</h6></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnNewProduct"><i class="bi bi-plus-circle me-2 text-success"></i>Add New Product</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Manage Inventory</a></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnViewSales"><i class="bi bi-graph-up me-2 text-info"></i>Sales Analytics</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="dropdown d-none d-sm-inline">
+                        <button class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-1" type="button" id="helpDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-question-circle fs-5"></i>
+                            <span class="d-none d-lg-inline">Help</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="helpDropdown">
+                            <li><a class="dropdown-item" href="#">FAQs</a></li>
+                            <li><a class="dropdown-item" href="#">Track Order</a></li>
+                            <li><a class="dropdown-item" href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-2 position-relative text-dark text-decoration-none">
+                        <i class="bi bi-cart3 fs-5 text-warning"></i>
+                        <span class="d-none d-lg-inline">Cart</span>
+                        <span class="position-absolute top-0 start-50 translate-middle-x badge rounded-pill bg-danger small">
+                            0
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- BANK TRANSFER PAYMENT WORKSPACE -->
+<main class="container-xl my-4" id="bank-transfer-container">
+    <div class="row g-3 justify-content-center">
+        
+        <!-- CENTRAL CHECKOUT PANEL -->
+        <div class="col-12 col-md-10 col-lg-7">
+            <div class="bg-white rounded shadow-sm p-4 border border-light text-start animate-fade-in">
+                
+                <!-- Header Status Title Bar -->
+                <div class="text-center pb-3 border-bottom mb-4">
+                    <div class="bg-warning-subtle text-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-2 shadow-sm" style="width: 55px; height: 55px;">
+                        <i class="bi bi-bank fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark m-0">Pay via Direct Bank Transfer</h5>
+                    <p class="text-muted small mb-0">Complete your transfer using the administrative credentials below.</p>
+                </div>
+
+                <!-- DYNAMIC REVERSE TRACKING TIMER BLOCK -->
+                <div class="alert alert-danger bg-danger bg-opacity-10 border-0 d-flex align-items-center justify-content-between p-3 rounded-3 mb-4">
+                    <span class="small text-danger fw-medium d-flex align-items-center gap-2">
+                        <i class="bi bi-clock-history animate-pulse fs-5"></i> Awaiting Transfer Confirmation
+                    </span>
+                    <span class="badge bg-danger text-white fw-bold px-2.5 py-1.5 fs-6" id="transferCountdownNode">10:00</span>
+                </div>
+
+                <!-- BANK DETAILS ACCOUNT DIRECTORY CARD -->
+                <div class="bg-light rounded-3 p-3 border border-light-subtle mb-4">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="small text-muted font-monospace text-uppercase tracking-wider">TOTAL DUE AMOUNT</span>
+                        <h4 class="fw-bolder text-dark mb-0 font-monospace" id="transferTotalValue">$1,279.00</h4>
+                    </div>
+                    
+                    <hr class="my-2 border-light-subtle">
+                    
+                    <div class="d-flex flex-column gap-3 pt-2">
+                        <!-- Account Row 1: Bank Name -->
+                        <div class="d-flex justify-content-between align-items-center small">
+                            <span class="text-muted">Bank Name:</span>
+                            <span class="fw-bold text-dark text-end">Access Bank PLC</span>
+                        </div>
+                        <!-- Account Row 2: Number with Copy Action -->
+                        <div class="d-flex justify-content-between align-items-center small">
+                            <span class="text-muted">Account Number:</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-bold text-dark font-monospace fs-6" id="accountNoNode">0123456789</span>
+                                <button class="btn btn-sm btn-outline-dark p-1 px-2 py-0.5 small" id="btnCopyAccount" type="button">
+                                    <i class="bi bi-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Account Row 3: Name -->
+                        <div class="d-flex justify-content-between align-items-center small">
+                            <span class="text-muted">Account Name:</span>
+                            <span class="fw-bold text-dark text-end">SHOPMART E-COMMERCE HUB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVIDENCE RECEIPT UPLOAD MATRIX FRAME -->
+                <div class="mb-4">
+                    <h6 class="fw-bold text-dark small text-uppercase tracking-wider mb-2">
+                        <i class="bi bi-cloud-arrow-up-fill text-warning me-1"></i> Upload Payment Receipt
+                    </h6>
+                    <div class="border border-2 border-dashed rounded-3 p-4 text-center bg-light cursor-pointer position-relative hover-border-warning" id="receiptDropZone">
+                        <input type="file" id="receiptFileInput" class="position-absolute top-0 start-0 w-100 h-100 opacity-0 cursor-pointer" accept="image/*,.pdf" required>
+                        <i class="bi bi-file-earmark-pdf text-muted display-6 d-block mb-2" id="receiptIconNode"></i>
+                        <p class="small text-dark fw-medium mb-1" id="receiptStatusText">Click or Drag & Drop your payment receipt screenshot here</p>
+                        <span class="text-muted x-small" style="font-size:0.7rem;">Supported Formats: JPG, PNG, PDF (Max: 5MB)</span>
+                    </div>
+                </div>
+
+                <!-- SUBMISSION INTERFACE TERMINAL CTA BUTTONS -->
+                <div class="d-flex flex-column gap-2 pt-2 border-top">
+                    <button class="btn btn-warning btn-lg text-white w-100 fw-bold py-2.5 shadow-sm d-flex align-items-center justify-content-center gap-2" id="btnSubmitTransferPayment" disabled>
+                        I HAVE SENT THE MONEY <i class="bi bi-shield-check fs-5"></i>
+                    </button>
+                    <a href="#" class="btn btn-link text-decoration-none text-muted small text-center" id="btnCancelTransfer">
+                        Cancel & Select Another Payment Mode
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container-xl">
+        
+        <div class="row align-items-center pb-4 mb-4 border-bottom border-secondary gy-3 text-center text-md-start">
+            <div class="col-md-6">
+                <h5 class="fw-bold text-warning mb-1">New to SHOPMART?</h5>
+                <p class="text-light-50 small mb-0">Subscribe to our admin newsletter to get updates on verified restocks and exclusive clearance drops.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="input-group" id="newsletterForm">
+                    <input type="email" class="form-control bg-secondary bg-opacity-25 border-secondary text-white small" placeholder="Enter E-mail Address" aria-label="E-mail" required>
+                    <button class="btn btn-warning text-white fw-bold px-4" type="submit">MALE</button>
+                    <button class="btn btn-outline-warning fw-bold px-4" type="submit">FEMALE</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-4 text-center text-sm-start">
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">LET US HELP YOU</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Help Center</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Contact Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">How to Shop on Shopmart</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Delivery Timelines</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Return & Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">ABOUT THE STORE</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">About Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Admin Delivery Hubs</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Privacy Notice</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Flash Sale Schedule</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">SECURE PAYMENT</h6>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-sm-start mb-3">
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-credit-card-2-back me-1 text-warning"></i> Mastercard</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-wallet2 me-1 text-warning"></i> Visa</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-bank me-1 text-warning"></i> Transfer</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-success me-1"></i> All payment gateways are direct-to-admin encrypted checkout logs.</p>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">CONNECT WITH US</h6>
+                <div class="d-flex justify-content-center justify-content-sm-start gap-3 fs-5 mb-3">
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-2 small d-inline-block">ADMIN STORE FRONT</span>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row align-items-center text-center small text-light-50">
+            <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 SHOPMART E-Commerce. Developed cleanly via Bootstrap 5 Frameworks.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0 text-muted" style="font-size: 0.75rem;">All administrative inventory updates are controlled from an isolated dashboard console.</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // SweetAlert Test on clicking "Add New Product"
+        document.getElementById('btnNewProduct').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Add New Store Item',
+                text: 'This feature will display a product creation form modal next!',
+                icon: 'info',
+                confirmButtonColor: '#ffc107' // Matching Bootstrap warning color
+            });
+        });
+
+        // SweetAlert Test for Sales Analytics
+        document.getElementById('btnViewSales').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Admin Analytics Dashboard',
+                text: 'Chart.js visualizations will load inside this wrapper.',
+                icon: 'success',
+                confirmButtonColor: '#212529'
+            });
+        });
+    </script>
+
+    <script>
+        // 1. Account Number Clipboard Copy Engine Tool
+document.getElementById('btnCopyAccount').addEventListener('click', function() {
+    const accountNumber = document.getElementById('accountNoNode').innerText;
+    
+    navigator.clipboard.writeText(accountNumber).then(() => {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'Account Number Copied!',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    });
+});
+
+// 2. Real-Time Interactive Countdown Clock Engine Module
+let countingSecondsTotal = 600; // 10 Minutes Total allocation metrics
+const clockElementNode = document.getElementById('transferCountdownNode');
+
+const countdownIntervalTimer = setInterval(() => {
+    let internalMinutes = Math.floor(countingSecondsTotal / 60);
+    let internalSeconds = countingSecondsTotal % 60;
+
+    // Formatting string outputs padding single digits zero blocks
+    internalMinutes = internalMinutes < 10 ? '0' + internalMinutes : internalMinutes;
+    internalSeconds = internalSeconds < 10 ? '0' + internalSeconds : internalSeconds;
+
+    clockElementNode.innerText = `${internalMinutes}:${internalSeconds}`;
+
+    if (countingSecondsTotal <= 0) {
+        clearInterval(countdownIntervalTimer);
+        Swal.fire({
+            icon: 'error',
+            title: 'Payment Session Expired',
+            text: 'Your transfer window has timed out. Please refresh the invoice grid block to re-initiate billing processing.',
+            confirmButtonColor: '#dc3545',
+            allowOutsideClick: false
+        });
+    }
+    countingSecondsTotal--;
+}, 1000);
+
+// 3. Receipt Attachment Interface Activation Logic States Hooks
+const fileInputTarget = document.getElementById('receiptFileInput');
+const statusTextLabel = document.getElementById('receiptStatusText');
+const centralIconFrame = document.getElementById('receiptIconNode');
+const submissionCtaBtn = document.getElementById('btnSubmitTransferPayment');
+const dropZoneWrapper = document.getElementById('receiptDropZone');
+
+fileInputTarget.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+        const fileInstanceName = this.files[0].name;
+        
+        // Mutate status indicators to match active attachment records file paths
+        statusTextLabel.innerText = `Selected File: ${fileInstanceName}`;
+        statusTextLabel.className = "small text-success fw-bold mb-1";
+        centralIconFrame.className = "bi bi-check-circle-fill text-success display-6 d-block mb-2";
+        dropZoneWrapper.classList.add('border-success', 'bg-success', 'bg-opacity-10');
+        
+        // Activate Submission Action Button
+        submissionCtaBtn.removeAttribute('disabled');
+    }
+});
+
+// 4. Secure Transfer Verification Form Submission Action Trigger Hub
+document.getElementById('btnSubmitTransferPayment').addEventListener('click', function() {
+    clearInterval(countdownIntervalTimer);
+    
+    Swal.fire({
+        icon: 'success',
+        title: 'Receipt Submitted Successfully!',
+        text: 'Our administrator is auditing your ledger log transaction references. Packaging starts as soon as funds clear.',
+        confirmButtonText: 'MONITOR STATUS IN PORTAL',
+        confirmButtonColor: '#ffc107',
+        allowOutsideClick: false,
+        customClass: { popup: 'rounded-4' }
+    }).then((res) => {
+        if(res.isConfirmed) {
+            // Render a clean checkout success feedback state pattern
+            document.getElementById('bank-transfer-container').innerHTML = `
+                <div class="col-12 col-md-8 text-center py-5 bg-white rounded shadow-sm border border-light animate-fade-in mx-auto">
+                    <i class="bi bi-hourglass-split text-warning display-3 d-block mb-3 animate-pulse"></i>
+                    <h4 class="fw-bold text-dark">Payment Verification Pending</h4>
+                    <p class="text-muted small mx-auto px-3" style="max-width:480px;">Your transaction proof file has been logged under admin reference index <span class="text-dark fw-bold">#TRF-2026-0921</span>. Status checks execute automatically.</p>
+                    <a href="#" class="btn btn-dark text-white fw-bold px-4 mt-2">BACK TO FRONT PAGE</a>
+                </div>
+            `;
+        }
+    });
+});
+    </script>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumia Inspired E-Commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        /* Applying Google Font globally without custom styling layout */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-warning text-dark text-center py-1 small fw-bold shadow-sm">
+        <i class="bi bi-star-fill me-1"></i> Only Verified Admin Products. Free Delivery on Select Items!
+    </div>
+
+    <header class="bg-white sticky-top shadow-sm py-3">
+        <div class="container-xl">
+            <div class="row align-items-center gy-2">
+                
+                <div class="col-6 col-md-2 order-1">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark fw-bolder fs-3 tracking-tight">
+                        <span class="text-warning">SHOP</span>MART
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 order-3 order-md-2">
+                    <form class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="search" class="form-control bg-light border-start-0 ps-0 text-dark" placeholder="Search products, brands and categories..." aria-label="Search">
+                        <button class="btn btn-warning px-4 fw-bold text-white shadow-sm" type="submit">SEARCH</button>
+                    </form>
+                </div>
+
+                <div class="col-6 col-md-4 order-2 order-md-3 text-end d-flex align-items-center justify-content-end gap-3">
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle border-0 fw-medium d-flex align-items-center gap-1" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-fill-gear fs-5 text-warning"></i>
+                            <span class="d-none d-lg-inline">Admin Panel</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="adminDropdown">
+                            <li><h6 class="dropdown-header">Store Management</h6></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnNewProduct"><i class="bi bi-plus-circle me-2 text-success"></i>Add New Product</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Manage Inventory</a></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnViewSales"><i class="bi bi-graph-up me-2 text-info"></i>Sales Analytics</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="dropdown d-none d-sm-inline">
+                        <button class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-1" type="button" id="helpDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-question-circle fs-5"></i>
+                            <span class="d-none d-lg-inline">Help</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="helpDropdown">
+                            <li><a class="dropdown-item" href="#">FAQs</a></li>
+                            <li><a class="dropdown-item" href="#">Track Order</a></li>
+                            <li><a class="dropdown-item" href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-2 position-relative text-dark text-decoration-none">
+                        <i class="bi bi-cart3 fs-5 text-warning"></i>
+                        <span class="d-none d-lg-inline">Cart</span>
+                        <span class="position-absolute top-0 start-50 translate-middle-x badge rounded-pill bg-danger small">
+                            0
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+<!-- BTC PAYMENT WORKSPACE -->
+<main class="container-xl my-4" id="crypto-checkout-container">
+    <div class="row g-3 justify-content-center">
+        
+        <!-- CENTRAL BLOCKCHAIN INVOICE PANEL -->
+        <div class="col-12 col-md-9 col-lg-6">
+            <div class="bg-white rounded shadow-sm p-4 border border-light text-start animate-fade-in">
+                
+                <!-- Invoice Brand Top Tier -->
+                <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 36px; height: 36px;">
+                            <i class="bi bi-currency-bitcoin fs-5"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0">Bitcoin Gateway</h6>
+                            <span class="text-muted x-small" style="font-size:0.7rem;">Invoice Reference: #BTC-2026-951</span>
+                        </div>
+                    </div>
+                    <span class="badge bg-danger bg-opacity-10 text-danger fw-bold rounded-pill px-2.5 font-monospace" id="cryptoTimerNode">15:00</span>
+                </div>
+
+                <!-- LIVE CONVERSION VALUE CALCULATION BLOCK -->
+                <div class="bg-light rounded-3 p-3 border border-light-subtle mb-4 text-center">
+                    <span class="small text-muted font-monospace text-uppercase tracking-wider d-block mb-1">Send Exactly</span>
+                    <h3 class="fw-bolder text-dark font-monospace mb-1 d-flex align-items-center justify-content-center gap-1">
+                        0.01754120 <span class="text-warning fs-5">BTC</span>
+                    </h3>
+                    <span class="text-muted x-small font-monospace" style="font-size:0.75rem;">Equivalent to: <span class="text-dark fw-bold">$1,279.00 USD</span></span>
+                </div>
+
+                <!-- QR CODE EMBED MATRIX -->
+                <div class="text-center mb-4">
+                    <div class="p-3 bg-white border rounded-3 d-inline-block shadow-sm mx-auto mb-2">
+                        <!-- Standard BTC Address Mock QR Layout -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=bitcoin:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa?amount=0.01754120" class="img-fluid rounded" alt="BTC Address QR Node" style="width: 165px; height: 165px;">
+                    </div>
+                    <p class="text-muted small mb-0"><i class="bi bi-qr-code-scan text-warning me-1"></i> Scan this QR code from your preferred crypto wallet application</p>
+                </div>
+
+                <!-- STRING COPIER MODULE HOOKS -->
+                <div class="mb-4">
+                    <label class="form-label text-muted small fw-bold text-uppercase tracking-wider">Bitcoin Deposit Address</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control font-monospace bg-light border-light-subtle small text-dark" style="font-size:0.8rem;" value="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa" readonly id="btcAddressStringNode">
+                        <button class="btn btn-dark fw-bold text-uppercase px-3" type="button" id="btnCopyBtcAddress">
+                            <i class="bi bi-copy me-1"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BLOCKCHAIN NETWORK STATUS INDICATION RADAR -->
+                <div class="alert alert-warning bg-warning bg-opacity-10 border-0 p-3 rounded-3 mb-4">
+                    <div class="d-flex gap-2 align-items-start small">
+                        <div class="spinner-grow text-warning spinner-grow-sm mt-1" role="status" style="width:12px; height:12px;"></div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-0 small" id="ledgerStatusTitle">Awaiting Network Broadcast...</h6>
+                            <p class="text-muted mb-0 x-small mt-0.5" style="font-size:0.72rem;" id="ledgerStatusDesc">System is running real-time ledger audits. Keep this viewport active until 1 confirmation completes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTROLS ACTION ARRAY TERMINALS -->
+                <div class="d-flex flex-column gap-2 pt-2 border-top">
+                    <button class="btn btn-warning btn-lg text-white w-100 fw-bold py-2.5 shadow-sm d-flex align-items-center justify-content-center gap-2" id="btnVerifyBtcPayment">
+                        VERIFY TRANSACTION STATUS <i class="bi bi-arrow-clockwise fs-5"></i>
+                    </button>
+                    <a href="#" class="btn btn-link text-decoration-none text-muted small text-center" id="btnCancelCryptoCheckout">
+                        Cancel & Return to Payment Options
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container-xl">
+        
+        <div class="row align-items-center pb-4 mb-4 border-bottom border-secondary gy-3 text-center text-md-start">
+            <div class="col-md-6">
+                <h5 class="fw-bold text-warning mb-1">New to SHOPMART?</h5>
+                <p class="text-light-50 small mb-0">Subscribe to our admin newsletter to get updates on verified restocks and exclusive clearance drops.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="input-group" id="newsletterForm">
+                    <input type="email" class="form-control bg-secondary bg-opacity-25 border-secondary text-white small" placeholder="Enter E-mail Address" aria-label="E-mail" required>
+                    <button class="btn btn-warning text-white fw-bold px-4" type="submit">MALE</button>
+                    <button class="btn btn-outline-warning fw-bold px-4" type="submit">FEMALE</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-4 text-center text-sm-start">
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">LET US HELP YOU</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Help Center</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Contact Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">How to Shop on Shopmart</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Delivery Timelines</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Return & Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">ABOUT THE STORE</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">About Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Admin Delivery Hubs</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Privacy Notice</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Flash Sale Schedule</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">SECURE PAYMENT</h6>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-sm-start mb-3">
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-credit-card-2-back me-1 text-warning"></i> Mastercard</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-wallet2 me-1 text-warning"></i> Visa</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-bank me-1 text-warning"></i> Transfer</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-success me-1"></i> All payment gateways are direct-to-admin encrypted checkout logs.</p>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">CONNECT WITH US</h6>
+                <div class="d-flex justify-content-center justify-content-sm-start gap-3 fs-5 mb-3">
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-2 small d-inline-block">ADMIN STORE FRONT</span>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row align-items-center text-center small text-light-50">
+            <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 SHOPMART E-Commerce. Developed cleanly via Bootstrap 5 Frameworks.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0 text-muted" style="font-size: 0.75rem;">All administrative inventory updates are controlled from an isolated dashboard console.</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // SweetAlert Test on clicking "Add New Product"
+        document.getElementById('btnNewProduct').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Add New Store Item',
+                text: 'This feature will display a product creation form modal next!',
+                icon: 'info',
+                confirmButtonColor: '#ffc107' // Matching Bootstrap warning color
+            });
+        });
+
+        // SweetAlert Test for Sales Analytics
+        document.getElementById('btnViewSales').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Admin Analytics Dashboard',
+                text: 'Chart.js visualizations will load inside this wrapper.',
+                icon: 'success',
+                confirmButtonColor: '#212529'
+            });
+        });
+    </script>
+
+    <script>
+        // 1. Bitcoin Address String Clipboard Copy Tool Engine
+document.getElementById('btnCopyBtcAddress').addEventListener('click', function() {
+    const addressString = document.getElementById('btcAddressStringNode').value;
+    
+    navigator.clipboard.writeText(addressString).then(() => {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'BTC Address Copied!',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    });
+});
+
+// 2. Asynchronous Session Breakdown Timer Module
+let cryptoSecondsRemaining = 900; // 15 Minutes Session Allocation
+const sessionClockTarget = document.getElementById('cryptoTimerNode');
+
+const btcTimerInterval = setInterval(() => {
+    let computedMins = Math.floor(cryptoSecondsRemaining / 60);
+    let computedSecs = cryptoSecondsRemaining % 60;
+
+    computedMins = computedMins < 10 ? '0' + computedMins : computedMins;
+    computedSecs = computedSecs < 10 ? '0' + computedSecs : computedSecs;
+
+    sessionClockTarget.innerText = `${computedMins}:${computedSecs}`;
+
+    if (cryptoSecondsRemaining <= 0) {
+        clearInterval(btcTimerInterval);
+        Swal.fire({
+            icon: 'error',
+            title: 'Invoice Expired',
+            text: 'The Bitcoin cryptographic rate window has closed. Please recreate your checkout order pool.',
+            confirmButtonColor: '#dc3545',
+            allowOutsideClick: false
+        });
+    }
+    cryptoSecondsRemaining--;
+}, 1000);
+
+// 3. Simulated Mempool Transaction Verification Processing Hook
+let verificationClicksCounter = 0;
+
+document.getElementById('btnVerifyBtcPayment').addEventListener('click', function() {
+    verificationClicksCounter++;
+    this.classList.add('disabled');
+    
+    // Switch UI alert component to active processing indicators
+    const statusTitle = document.getElementById('ledgerStatusTitle');
+    const statusDesc = document.getElementById('ledgerStatusDesc');
+    
+    statusTitle.innerText = "Querying Blockchair APIs...";
+    statusDesc.innerText = "Inspecting mining pool node relays for unconfirmed transaction hashes tied to this address space.";
+
+    setTimeout(() => {
+        this.classList.remove('disabled');
+        
+        if (verificationClicksCounter < 2) {
+            // First check response frame mapping simulation (No payment found yet)
+            statusTitle.innerText = "No Payment Detected Yet";
+            statusDesc.innerText = "We couldn't spot a Tx block broadcast in the mempool yet. Ensure your transaction was dispatched with proper mining network gas rewards.";
+            
+            Swal.fire({
+                toast: true,
+                position: 'bottom-center',
+                icon: 'info',
+                title: 'Transaction broadcast hash not spotted yet.',
+                showConfirmButton: false,
+                timer: 2500
+            });
+        } else {
+            // Second click response simulation (Payment tracked successfully)
+            clearInterval(btcTimerInterval);
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Payment Confirmed! (1/1 Block)',
+                text: 'Your cryptographic asset transaction cleared mining queues. Order routes into packaging immediately.',
+                confirmButtonText: 'ENTER MY ACCOUNT RECOGNITION PORTAL',
+                confirmButtonColor: '#ffc107',
+                allowOutsideClick: false,
+                customClass: { popup: 'rounded-4' }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Update layout grid directly to transaction complete status profile
+                    document.getElementById('crypto-checkout-container').innerHTML = `
+                        <div class="col-12 col-md-8 col-lg-6 text-center py-5 bg-white rounded shadow-sm border border-light animate-fade-in mx-auto">
+                            <i class="bi bi-patch-check-fill text-success display-3 d-block mb-3"></i>
+                            <h4 class="fw-bold text-dark">Cryptographic Payment Settled</h4>
+                            <p class="text-muted small mx-auto px-3" style="max-width:440px;">Ledger Reference <span class="text-dark fw-bold font-monospace">#TX-94821-BTC</span> successfully executed. Packaging operations have been greenlit by the administration node desk.</p>
+                            <a href="#" class="btn btn-dark text-white fw-bold px-4 mt-2">BACK TO CATALOG HOME</a>
+                        </div>
+                    `;
+                }
+            });
+        }
+    }, 1500);
+});
+    </script>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumia Inspired E-Commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        /* Applying Google Font globally without custom styling layout */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-warning text-dark text-center py-1 small fw-bold shadow-sm">
+        <i class="bi bi-star-fill me-1"></i> Only Verified Admin Products. Free Delivery on Select Items!
+    </div>
+
+    <header class="bg-white sticky-top shadow-sm py-3">
+        <div class="container-xl">
+            <div class="row align-items-center gy-2">
+                
+                <div class="col-6 col-md-2 order-1">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark fw-bolder fs-3 tracking-tight">
+                        <span class="text-warning">SHOP</span>MART
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 order-3 order-md-2">
+                    <form class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="search" class="form-control bg-light border-start-0 ps-0 text-dark" placeholder="Search products, brands and categories..." aria-label="Search">
+                        <button class="btn btn-warning px-4 fw-bold text-white shadow-sm" type="submit">SEARCH</button>
+                    </form>
+                </div>
+
+                <div class="col-6 col-md-4 order-2 order-md-3 text-end d-flex align-items-center justify-content-end gap-3">
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle border-0 fw-medium d-flex align-items-center gap-1" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-fill-gear fs-5 text-warning"></i>
+                            <span class="d-none d-lg-inline">Admin Panel</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="adminDropdown">
+                            <li><h6 class="dropdown-header">Store Management</h6></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnNewProduct"><i class="bi bi-plus-circle me-2 text-success"></i>Add New Product</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Manage Inventory</a></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnViewSales"><i class="bi bi-graph-up me-2 text-info"></i>Sales Analytics</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="dropdown d-none d-sm-inline">
+                        <button class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-1" type="button" id="helpDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-question-circle fs-5"></i>
+                            <span class="d-none d-lg-inline">Help</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="helpDropdown">
+                            <li><a class="dropdown-item" href="#">FAQs</a></li>
+                            <li><a class="dropdown-item" href="#">Track Order</a></li>
+                            <li><a class="dropdown-item" href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-2 position-relative text-dark text-decoration-none">
+                        <i class="bi bi-cart3 fs-5 text-warning"></i>
+                        <span class="d-none d-lg-inline">Cart</span>
+                        <span class="position-absolute top-0 start-50 translate-middle-x badge rounded-pill bg-danger small">
+                            0
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+<!-- PRODUCT DETAILS WORKSPACE -->
+<nav aria-label="breadcrumb" class="container-xl mt-3">
+    <ol class="breadcrumb bg-white p-3 rounded shadow-sm small m-0">
+        <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted">Home</a></li>
+        <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted">Computing</a></li>
+        <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted">Laptops</a></li>
+        <li class="breadcrumb-item active text-warning fw-bold" aria-current="page">Pro Edition Ultrabook 14"</li>
+    </ol>
+</nav>
+
+<main class="container-xl my-4">
+    <div class="row g-3">
+        
+        <!-- SECTION A: PRIMARY CONTENT ARCHITECTURE (MEDIA + TRANSFORMATION PANELS) -->
+        <div class="col-lg-9">
+            <div class="bg-white rounded shadow-sm p-3 border border-light">
+                <div class="row g-4">
+                    
+                    <!-- Left Block: High-Visibility Media Showcase -->
+                    <div class="col-md-5 text-center product-image-wrapper">
+                        <div class="border rounded p-2 mb-2 bg-light d-flex align-items-center justify-content-center" style="height: 320px;">
+                            <img src="https://picsum.photos/500/500?random=10" id="mainShowcaseImg" class="img-fluid rounded" alt="Primary Product Photo" style="max-height: 100%; object-fit: contain;">
+                        </div>
+                        <!-- Secondary Thumbnails Row -->
+                        <div class="d-flex justify-content-center gap-2 image-thumb-stream">
+                            <div class="border rounded p-1 cursor-pointer thumb-node active-thumb" style="width: 60px; height: 60px;">
+                                <img src="https://picsum.photos/500/500?random=10" class="img-fluid w-100 h-100 object-fit-contain" alt="Thumb 1">
+                            </div>
+                            <div class="border rounded p-1 cursor-pointer thumb-node" style="width: 60px; height: 60px;">
+                                <img src="https://picsum.photos/500/500?random=11" class="img-fluid w-100 h-100 object-fit-contain" alt="Thumb 2">
+                            </div>
+                            <div class="border rounded p-1 cursor-pointer thumb-node" style="width: 60px; height: 60px;">
+                                <img src="https://picsum.photos/500/500?random=12" class="img-fluid w-100 h-100 object-fit-contain" alt="Thumb 3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Block: Conversions & Pricing Matrices -->
+                    <div class="col-md-7 d-flex flex-column justify-content-between product-details-panel">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
+                                <span class="badge bg-warning text-dark fw-bold uppercase px-2.5 py-1.5 small">OFFICIAL ADMIN STORE</span>
+                                <span class="text-muted small">SKU: 4892-ULTRA-2026</span>
+                            </div>
+                            <h4 class="fw-bold text-dark mb-2">Pro Edition Ultrabook 14" — Core i7, 16GB RAM, 1TB NVMe SSD</h4>
+                            
+                            <!-- Rating Index Anchor -->
+                            <div class="d-flex align-items-center gap-2 mb-3 border-bottom pb-2">
+                                <div class="text-warning small">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                                <span class="text-primary small cursor-pointer hover-underline fw-medium">(142 Verified Client Reviews)</span>
+                            </div>
+
+                            <!-- Pricing Configuration Box -->
+                            <div class="bg-light p-3 rounded-3 mb-3 border border-light-subtle">
+                                <div class="d-flex align-items-baseline gap-2 mb-1">
+                                    <h2 class="fw-bolder text-dark mb-0">$1,149.00</h2>
+                                    <span class="text-muted text-decoration-line-through small">$1,399.00</span>
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle small fw-bold px-2 py-1">-18% OFF</span>
+                                </div>
+                                <p class="text-success small mb-0 fw-medium"><i class="bi bi-lightning-charge-fill me-1"></i>In Stock (Only 4 dynamic nodes remaining)</p>
+                            </div>
+
+                            <!-- Variable Selection Parameters (Sizing/Color) -->
+                            <div class="mb-3">
+                                <h6 class="fw-bold text-muted small text-uppercase tracking-wide mb-2">Select Color Shell:</h6>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-dark px-3 fw-bold active border-2">Space Gray</button>
+                                    <button class="btn btn-sm btn-outline-secondary px-3 fw-medium">Matte Black</button>
+                                </div>
+                            </div>
+
+                            <!-- Increment/Decrement Selector Module -->
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-muted small text-uppercase tracking-wide mb-2">Quantity:</h6>
+                                <div class="input-group input-group-sm" style="width: 130px;">
+                                    <button class="btn btn-outline-secondary fw-bold" type="button" id="qtyDecryptBtn">-</button>
+                                    <input type="text" class="form-control text-center bg-white border-secondary border-opacity-25 fw-bold text-dark" value="1" id="itemQuantityNode" readonly>
+                                    <button class="btn btn-outline-secondary fw-bold" type="button" id="qtyEncryptBtn">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Core Actions Buttons Footer -->
+                        <div class="row g-2 pt-2 border-top">
+                            <div class="col-8">
+                                <button class="btn btn-warning btn-lg text-white w-100 fw-bold py-2.5 shadow-sm d-flex align-items-center justify-content-center gap-2" id="actionDirectCartSubmit">
+                                    <i class="bi bi-cart-plus-fill fs-5"></i> ADD TO CART CONTAINER
+                                </button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-danger btn-lg w-100 py-2.5 d-flex align-items-center justify-content-center" id="actionWishlistToggle">
+                                    <i class="bi bi-heart fs-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- COMPREHENSIVE SPECIFICATION DATA SHEETS -->
+            <div class="bg-white rounded shadow-sm p-3 border border-light mt-3">
+                <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 text-uppercase small tracking-wider">Product Specifications</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <table class="table table-sm table-striped border-0 mb-0 small">
+                            <tbody>
+                                <tr><td class="fw-bold text-muted border-0 py-2">Processor Type</td><td class="text-dark border-0 py-2">Intel Core i7-13700H (13th Gen)</td></tr>
+                                <tr><td class="fw-bold text-muted border-0 py-2">System Memory</td><td class="text-dark border-0 py-2">16GB LPDDR5 Dual-Channel</td></tr>
+                                <tr><td class="fw-bold text-muted border-0 py-2">Storage Unit Capacity</td><td class="text-dark border-0 py-2">1TB PCIe Gen4 M.2 NVMe SSD</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-sm table-striped border-0 mb-0 small">
+                            <tbody>
+                                <tr><td class="fw-bold text-muted border-0 py-2">Display Matrix</td><td class="text-dark border-0 py-2">14.0" IPS 2K QHD (2560 x 1600) 120Hz</td></tr>
+                                <tr><td class="fw-bold text-muted border-0 py-2">Operating Framework</td><td class="text-dark border-0 py-2">Windows 11 Professional License</td></tr>
+                                <tr><td class="fw-bold text-muted border-0 py-2">Hardware Warranty</td><td class="text-dark border-0 py-2">1 Year Official Admin Backing Policy</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION B: RIGHT ASPECT PANEL (ADMINISTRATIVE TRUST HUB & DELIVERIES LOG) -->
+        <div class="col-lg-3">
+            <div class="bg-white rounded shadow-sm p-3 border border-light d-flex flex-column gap-3 shadow-sm text-start">
+                <h6 class="fw-bold text-dark text-uppercase small tracking-wider m-0 border-bottom pb-2">Delivery & Returns Logistics</h6>
+                
+                <!-- Logistics Entry 1 -->
+                <div class="d-flex gap-3 align-items-start small">
+                    <div class="bg-warning-subtle text-warning p-2 rounded-3 border border-warning-subtle">
+                        <i class="bi bi-truck fs-5 d-block"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-0 small">Expedited Doorstep Fulfillment</h6>
+                        <p class="text-muted mb-0" style="font-size:0.75rem;">Delivery executed within 24 to 48 hours for regional client routing nodes.</p>
+                    </div>
+                </div>
+
+                <!-- Logistics Entry 2 -->
+                <div class="d-flex gap-3 align-items-start small">
+                    <div class="bg-success-subtle text-success p-2 rounded-3 border border-success-subtle">
+                        <i class="bi bi-shield-check fs-5 d-block"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-0 small">Store Return Guarantee</h6>
+                        <p class="text-muted mb-0" style="font-size:0.75rem;">Free 7-day administrative validation returns available if items exhibit hardware faults.</p>
+                    </div>
+                </div>
+
+                <hr class="my-1 border-light-subtle">
+
+                <!-- Logistics Entry 3: Admin Store Metrics Card -->
+                <div class="bg-light p-2.5 rounded border border-light-subtle">
+                    <h6 class="fw-bold text-dark text-uppercase mb-2" style="font-size:0.7rem; tracking-wider:1px;">ADMIN SCORECARD</h6>
+                    <div class="d-flex justify-content-between align-items-center mb-1.5">
+                        <span class="small text-muted">Merchant Quality:</span>
+                        <span class="badge bg-success fw-bold">98% Excellent</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="small text-muted">Fulfillment Score:</span>
+                        <span class="badge bg-dark fw-bold text-warning">100% On-Time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- RELATED PRODUCTS DISCOVERY SECTION -->
+<section id="related-products-workspace" class="mt-4 container">
+    
+    <!-- Title Section Header Bar -->
+    <div class="d-flex align-items-center justify-content-between mb-3 bg-white p-3 rounded shadow-sm border border-light">
+        <h6 class="fw-bold text-dark text-uppercase tracking-wider m-0 small">
+            <i class="bi bi-heart-fill text-danger me-2"></i>You May Also Like
+        </h6>
+        <span class="text-muted small fw-medium d-none d-sm-inline">Customers frequently bought these together</span>
+    </div>
+
+    <!-- 4-Column High Density Product Architecture Grid -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        
+        <!-- Related Item 1 -->
+        <div class="col related-product-node">
+            <div class="card h-100 border-0 shadow-sm bg-white p-2 rounded-3 transition-all position-relative group-hover">
+                <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-1 small fw-bold">-25%</span>
+                <img src="https://picsum.photos/300/300?random=61" class="card-img-top mx-auto p-2" alt="Related Product" style="object-fit: contain; height: 140px;">
+                <div class="card-body p-2 d-flex flex-column justify-content-between">
+                    <div>
+                        <p class="text-dark text-truncate mb-1 small fw-medium">Ergonomic Vertical Wireless Mouse</p>
+                        <div class="d-flex align-items-center gap-1 mb-1">
+                            <i class="bi bi-star-fill text-warning" style="font-size:0.7rem;"></i>
+                            <span class="text-muted small" style="font-size:0.7rem;">4.7 (104 reviews)</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <h6 class="text-dark fw-bold mb-0">$29.99</h6>
+                            <span class="text-muted text-decoration-line-through x-small" style="font-size:0.7rem;">$39.99</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-warning btn-sm fw-bold w-100 mt-2 py-1.5 action-related-add">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Item 2 -->
+        <div class="col related-product-node">
+            <div class="card h-100 border-0 shadow-sm bg-white p-2 rounded-3 transition-all position-relative group-hover">
+                <img src="https://picsum.photos/300/300?random=62" class="card-img-top mx-auto p-2" alt="Related Product" style="object-fit: contain; height: 140px;">
+                <div class="card-body p-2 d-flex flex-column justify-content-between">
+                    <div>
+                        <p class="text-dark text-truncate mb-1 small fw-medium">Mechanical Backlit Keyboard Layout</p>
+                        <div class="d-flex align-items-center gap-1 mb-1">
+                            <i class="bi bi-star-fill text-warning" style="font-size:0.7rem;"></i>
+                            <span class="text-muted small" style="font-size:0.7rem;">4.9 (86 reviews)</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <h6 class="text-dark fw-bold mb-0">$74.50</h6>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-warning btn-sm fw-bold w-100 mt-2 py-1.5 action-related-add">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Item 3 -->
+        <div class="col related-product-node">
+            <div class="card h-100 border-0 shadow-sm bg-white p-2 rounded-3 transition-all position-relative group-hover">
+                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2 z-1 small fw-bold">TOP</span>
+                <img src="https://picsum.photos/300/300?random=63" class="card-img-top mx-auto p-2" alt="Related Product" style="object-fit: contain; height: 140px;">
+                <div class="card-body p-2 d-flex flex-column justify-content-between">
+                    <div>
+                        <p class="text-dark text-truncate mb-1 small fw-medium">Aluminum Multi-Port USB-C Hub</p>
+                        <div class="d-flex align-items-center gap-1 mb-1">
+                            <i class="bi bi-star-fill text-warning" style="font-size:0.7rem;"></i>
+                            <span class="text-muted small" style="font-size:0.7rem;">4.5 (41 reviews)</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <h6 class="text-dark fw-bold mb-0">$34.99</h6>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-warning btn-sm fw-bold w-100 mt-2 py-1.5 action-related-add">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Item 4 -->
+        <div class="col related-product-node">
+            <div class="card h-100 border-0 shadow-sm bg-white p-2 rounded-3 transition-all position-relative group-hover">
+                <img src="https://picsum.photos/300/300?random=64" class="card-img-top mx-auto p-2" alt="Related Product" style="object-fit: contain; height: 140px;">
+                <div class="card-body p-2 d-flex flex-column justify-content-between">
+                    <div>
+                        <p class="text-dark text-truncate mb-1 small fw-medium">Privacy Shield Screen Protector 14"</p>
+                        <div class="d-flex align-items-center gap-1 mb-1">
+                            <i class="bi bi-star-fill text-warning" style="font-size:0.7rem;"></i>
+                            <span class="text-muted small" style="font-size:0.7rem;">4.2 (19 reviews)</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <h6 class="text-dark fw-bold mb-0">$15.00</h6>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-warning btn-sm fw-bold w-100 mt-2 py-1.5 action-related-add">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container-xl">
+        
+        <div class="row align-items-center pb-4 mb-4 border-bottom border-secondary gy-3 text-center text-md-start">
+            <div class="col-md-6">
+                <h5 class="fw-bold text-warning mb-1">New to SHOPMART?</h5>
+                <p class="text-light-50 small mb-0">Subscribe to our admin newsletter to get updates on verified restocks and exclusive clearance drops.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="input-group" id="newsletterForm">
+                    <input type="email" class="form-control bg-secondary bg-opacity-25 border-secondary text-white small" placeholder="Enter E-mail Address" aria-label="E-mail" required>
+                    <button class="btn btn-warning text-white fw-bold px-4" type="submit">MALE</button>
+                    <button class="btn btn-outline-warning fw-bold px-4" type="submit">FEMALE</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-4 text-center text-sm-start">
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">LET US HELP YOU</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Help Center</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Contact Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">How to Shop on Shopmart</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Delivery Timelines</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Return & Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">ABOUT THE STORE</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">About Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Admin Delivery Hubs</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Privacy Notice</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Flash Sale Schedule</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">SECURE PAYMENT</h6>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-sm-start mb-3">
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-credit-card-2-back me-1 text-warning"></i> Mastercard</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-wallet2 me-1 text-warning"></i> Visa</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-bank me-1 text-warning"></i> Transfer</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-success me-1"></i> All payment gateways are direct-to-admin encrypted checkout logs.</p>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">CONNECT WITH US</h6>
+                <div class="d-flex justify-content-center justify-content-sm-start gap-3 fs-5 mb-3">
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-2 small d-inline-block">ADMIN STORE FRONT</span>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row align-items-center text-center small text-light-50">
+            <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 SHOPMART E-Commerce. Developed cleanly via Bootstrap 5 Frameworks.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0 text-muted" style="font-size: 0.75rem;">All administrative inventory updates are controlled from an isolated dashboard console.</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // SweetAlert Test on clicking "Add New Product"
+        document.getElementById('btnNewProduct').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Add New Store Item',
+                text: 'This feature will display a product creation form modal next!',
+                icon: 'info',
+                confirmButtonColor: '#ffc107' // Matching Bootstrap warning color
+            });
+        });
+
+        // SweetAlert Test for Sales Analytics
+        document.getElementById('btnViewSales').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Admin Analytics Dashboard',
+                text: 'Chart.js visualizations will load inside this wrapper.',
+                icon: 'success',
+                confirmButtonColor: '#212529'
+            });
+        });
+    </script>
+
+    <script>
+        // Thumbnail Gallery Switcher Interface Engine
+document.querySelectorAll('.image-thumb-stream .thumb-node').forEach(thumb => {
+    thumb.addEventListener('click', function() {
+        // Clear Active Class States from Siblings Array
+        document.querySelectorAll('.image-thumb-stream .thumb-node').forEach(node => node.classList.remove('active-thumb', 'border-dark'));
+        
+        this.classList.add('active-thumb', 'border-dark');
+        const internalImgSrc = this.querySelector('img').getAttribute('src');
+        
+        // Push Source Directly into Showcase Node Screen Frame
+        document.getElementById('mainShowcaseImg').setAttribute('src', internalImgSrc);
+    });
+});
+
+// Quantity Incrementation Adjuster Components Engine Hooks
+const qtyInputNode = document.getElementById('itemQuantityNode');
+
+document.getElementById('qtyEncryptBtn').addEventListener('click', () => {
+    let rawVal = parseInt(qtyInputNode.value);
+    if(rawVal < 4) { // Bound limits to max remaining stock index 
+        qtyInputNode.value = rawVal + 1;
+    }
+});
+
+document.getElementById('qtyDecryptBtn').addEventListener('click', () => {
+    let rawVal = parseInt(qtyInputNode.value);
+    if(rawVal > 1) {
+        qtyInputNode.value = rawVal - 1;
+    }
+});
+
+// Direct Action Checkout Event Form Submissions Simulation Hooks
+document.getElementById('actionDirectCartSubmit').addEventListener('click', function() {
+    const quantVal = qtyInputNode.value;
+    
+    Swal.fire({
+        icon: 'success',
+        title: 'Allocation Segment Registered',
+        text: `Successfully added (${quantVal}) units of Pro Edition Ultrabook 14" to your current active shopping batch!`,
+        confirmButtonColor: '#ffc107',
+        customClass: { popup: 'rounded-4' }
+    });
+});
+
+// Wishlist Microinteraction Toggle System Setup
+let wishlistStateToggle = false;
+document.getElementById('actionWishlistToggle').addEventListener('click', function() {
+    wishlistStateToggle = !wishlistStateToggle;
+    const heartIconNode = this.querySelector('i');
+    
+    if(wishlistStateToggle) {
+        this.classList.remove('btn-outline-danger');
+        this.classList.add('btn-danger', 'text-white');
+        heartIconNode.className = "bi bi-heart-fill fs-5";
+    } else {
+        this.classList.add('btn-outline-danger');
+        this.classList.remove('btn-danger', 'text-white');
+        heartIconNode.className = "bi bi-heart fs-5";
+    }
+});
+
+// Structural Sequential Node Animations Setup 
+ScrollReveal().reveal('.product-image-wrapper', { delay: 100, duration: 600, origin: 'left', distance: '15px' });
+ScrollReveal().reveal('.product-details-panel', { delay: 150, duration: 600, origin: 'right', distance: '15px' });
+    </script>
+
+    <script>
+        // Wire up Quick Addition Hooks for the Related Grid Cards
+document.querySelectorAll('.action-related-add').forEach((btn) => {
+    btn.addEventListener('click', function() {
+        const itemTitleText = this.closest('.card-body').querySelector('.text-truncate').innerText;
+        
+        // Rapid Toast Trigger Setup
+        Swal.fire({
+            toast: true,
+            position: 'bottom-end',
+            icon: 'success',
+            title: 'Complementary item added',
+            text: itemTitleText,
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: false
+        });
+        
+        // Simulates cart notification bump if standard indicator badge layout is present
+        const topCartBadge = document.querySelector('.badge.rounded-pill.bg-danger');
+        if (topCartBadge) {
+            let existingCount = parseInt(topCartBadge.innerText) || 0;
+            topCartBadge.innerText = existingCount + 1;
+        }
+    });
+});
+
+// Staggered Entrance Reveal Sequence for Related Elements Block
+ScrollReveal().reveal('.related-product-node', {
+    delay: 120,
+    duration: 550,
+    origin: 'bottom',
+    distance: '15px',
+    interval: 70
+});
+    </script>
+</body>
+</html>

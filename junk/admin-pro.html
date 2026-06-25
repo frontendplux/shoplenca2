@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumia Inspired E-Commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        /* Applying Google Font globally without custom styling layout */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-warning text-dark text-center py-1 small fw-bold shadow-sm">
+        <i class="bi bi-star-fill me-1"></i> Only Verified Admin Products. Free Delivery on Select Items!
+    </div>
+
+    <header class="bg-white sticky-top shadow-sm py-3">
+        <div class="container-xl">
+            <div class="row align-items-center gy-2">
+                
+                <div class="col-6 col-md-2 order-1">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark fw-bolder fs-3 tracking-tight">
+                        <span class="text-warning">SHOP</span>MART
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 order-3 order-md-2">
+                    <form class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="search" class="form-control bg-light border-start-0 ps-0 text-dark" placeholder="Search products, brands and categories..." aria-label="Search">
+                        <button class="btn btn-warning px-4 fw-bold text-white shadow-sm" type="submit">SEARCH</button>
+                    </form>
+                </div>
+
+                <div class="col-6 col-md-4 order-2 order-md-3 text-end d-flex align-items-center justify-content-end gap-3">
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle border-0 fw-medium d-flex align-items-center gap-1" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-fill-gear fs-5 text-warning"></i>
+                            <span class="d-none d-lg-inline">Admin Panel</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="adminDropdown">
+                            <li><h6 class="dropdown-header">Store Management</h6></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnNewProduct"><i class="bi bi-plus-circle me-2 text-success"></i>Add New Product</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Manage Inventory</a></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnViewSales"><i class="bi bi-graph-up me-2 text-info"></i>Sales Analytics</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="dropdown d-none d-sm-inline">
+                        <button class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-1" type="button" id="helpDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-question-circle fs-5"></i>
+                            <span class="d-none d-lg-inline">Help</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="helpDropdown">
+                            <li><a class="dropdown-item" href="#">FAQs</a></li>
+                            <li><a class="dropdown-item" href="#">Track Order</a></li>
+                            <li><a class="dropdown-item" href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-2 position-relative text-dark text-decoration-none">
+                        <i class="bi bi-cart3 fs-5 text-warning"></i>
+                        <span class="d-none d-lg-inline">Cart</span>
+                        <span class="position-absolute top-0 start-50 translate-middle-x badge rounded-pill bg-danger small">
+                            0
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ADMINISTRATIVE PRODUCTS MATRIX REGISTRY WORKSPACE -->
+<div class="bg-white shadow-sm p-2  border border-light-subtle animate-fade-in container mt-2" id="admin-products-registry">
+    
+    <!-- TIER 1: REGISTRY HEADER & DEPLOYMENT UTILITIES -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 pb-3 border-bottom mb-3.5">
+        <div>
+            <h5 class="fw-bolder text-dark mb-0">PRODUCTS REGISTRY MATRIX</h5>
+            <p class="text-muted small mb-0">Update live inventory parameters, monitor threshold warnings, or inject fresh stock items.</p>
+        </div>
+        <!-- Primary Creation Conversion Hook Button -->
+        <div>
+            <button class="btn btn-warning text-white fw-bold shadow-sm d-flex align-items-center gap-2 px-3 py-2 border-0" id="btnAdminLaunchCreateProductModal">
+                <i class="bi bi-box-seam-fill"></i> CREATE NEW PRODUCT
+            </button>
+        </div>
+    </div>
+
+    <!-- TIER 2: HIGH-DENSITY FILTERING PROFILE CHIPS -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 bg-light p-2.5 rounded-3 border border-light-subtle">
+        <div class="d-flex align-items-center gap-1.5 flex-wrap">
+            <button class="btn btn-sm btn-dark px-3 rounded-pill fw-semibold font-monospace active" style="font-size:0.72rem;">ALL_ITEMS (412)</button>
+            <button class="btn btn-sm btn-outline-secondary text-dark px-3 rounded-pill font-monospace border-light-subtle" style="font-size:0.72rem;" id="filterLowStockBtn">LOW_THRESHOLD (<span class="text-danger fw-bold">12</span>)</button>
+            <button class="btn btn-sm btn-outline-secondary text-dark px-3 rounded-pill font-monospace border-light-subtle" style="font-size:0.72rem;">ARCHIVED_LEDGER (18)</button>
+        </div>
+        <!-- Table Search Node Vector -->
+        <div style="width: 240px; max-width: 100%;">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white border-light-subtle text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control border-light-subtle small text-dark" placeholder="Filter node arrays..." id="searchProductsMatrixInput">
+            </div>
+        </div>
+    </div>
+
+    <!-- TIER 3: DATA LEDGER RESPONSIVE FRAMEWORK -->
+    <div class="table-responsive">
+        <table class="table table-hover align-middle border-0 small mb-0">
+            <thead class="table-light text-muted x-small uppercase fw-bold" style="font-size:0.68rem;">
+                <tr>
+                    <th class="border-0">SKU COORDINATE</th>
+                    <th class="border-0">CATALOG ITEM DETAILS</th>
+                    <th class="border-0">STOCK MARGIN</th>
+                    <th class="border-0">VALUATION</th>
+                    <th class="border-0">TAXONOMY NODE</th>
+                    <th class="border-0 text-end">LEDGER ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody class="text-dark font-monospace" style="font-size:0.78rem;" id="adminProductsRegistryTableBody">
+                
+                <!-- Product Row Node 1 -->
+                <tr class="product-matrix-row-item">
+                    <td class="fw-bold text-muted">#PROD-901-X7</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2.5">
+                            <img src="https://picsum.photos/50/50?random=201" class="rounded border border-light-subtle" alt="Earbuds variant grid preview" style="width: 38px; height: 38px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0 text-dark small fw-bold font-sans-serif">Wireless Audio Earbuds X7</h6>
+                                <span class="text-muted x-small d-block" style="font-size:0.68rem;">Brand Identity: SonicCorp</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-1.5">
+                            <span class="badge bg-danger-subtle text-danger px-2 py-0.5 rounded fw-bold" style="font-size:0.7rem;">4 UNITS</span>
+                            <i class="bi bi-exclamation-triangle-fill text-danger" title="Critical replenishment limit flag"></i>
+                        </div>
+                    </td>
+                    <td class="fw-bold">$129.00</td>
+                    <td><span class="badge bg-light text-dark border border-light-subtle">Electronics</span></td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <button class="btn btn-sm btn-outline-dark py-1 px-2.5 btn-admin-product-edit" data-sku="#PROD-901-X7" data-name="Wireless Audio Earbuds X7" data-price="129.00">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger py-1 px-2 btn-admin-product-purge" data-sku="#PROD-901-X7"><i class="bi bi-trash3"></i></button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product Row Node 2 -->
+                <tr class="product-matrix-row-item">
+                    <td class="fw-bold text-muted">#PROD-441-V4</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2.5">
+                            <img src="https://picsum.photos/50/50?random=202" class="rounded border border-light-subtle" alt="Tracker variant grid preview" style="width: 38px; height: 38px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0 text-dark small fw-bold font-sans-serif">Smart Fitness Tracker V4</h6>
+                                <span class="text-muted x-small d-block" style="font-size:0.68rem;">Brand Identity: FitTech</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-success-subtle text-success px-2 py-0.5 rounded fw-bold" style="font-size:0.7rem;">142 UNITS</span></td>
+                    <td class="fw-bold">$89.50</td>
+                    <td><span class="badge bg-light text-dark border border-light-subtle">Electronics</span></td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <button class="btn btn-sm btn-outline-dark py-1 px-2.5 btn-admin-product-edit" data-sku="#PROD-441-V4" data-name="Smart Fitness Tracker V4" data-price="89.50">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger py-1 px-2 btn-admin-product-purge" data-sku="#PROD-441-V4"><i class="bi bi-trash3"></i></button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product Row Node 3 -->
+                <tr class="product-matrix-row-item">
+                    <td class="fw-bold text-muted">#PROD-102-M1</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2.5">
+                            <img src="https://picsum.photos/50/50?random=203" class="rounded border border-light-subtle" alt="Chair variant grid preview" style="width: 38px; height: 38px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0 text-dark small fw-bold font-sans-serif">Ergonomic Office Mesh Chair</h6>
+                                <span class="text-muted x-small d-block" style="font-size:0.68rem;">Brand Identity: ComfortSeat</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge bg-success-subtle text-success px-2 py-0.5 rounded fw-bold" style="font-size:0.7rem;">18 UNITS</span></td>
+                    <td class="fw-bold">$245.00</td>
+                    <td><span class="badge bg-light text-dark border border-light-subtle">Furniture</span></td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1">
+                            <button class="btn btn-sm btn-outline-dark py-1 px-2.5 btn-admin-product-edit" data-sku="#PROD-102-M1" data-name="Ergonomic Office Mesh Chair" data-price="245.00">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger py-1 px-2 btn-admin-product-purge" data-sku="#PROD-102-M1"><i class="bi bi-trash3"></i></button>
+                        </div>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container-xl">
+        
+        <div class="row align-items-center pb-4 mb-4 border-bottom border-secondary gy-3 text-center text-md-start">
+            <div class="col-md-6">
+                <h5 class="fw-bold text-warning mb-1">New to SHOPMART?</h5>
+                <p class="text-light-50 small mb-0">Subscribe to our admin newsletter to get updates on verified restocks and exclusive clearance drops.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="input-group" id="newsletterForm">
+                    <input type="email" class="form-control bg-secondary bg-opacity-25 border-secondary text-white small" placeholder="Enter E-mail Address" aria-label="E-mail" required>
+                    <button class="btn btn-warning text-white fw-bold px-4" type="submit">MALE</button>
+                    <button class="btn btn-outline-warning fw-bold px-4" type="submit">FEMALE</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-4 text-center text-sm-start">
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">LET US HELP YOU</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Help Center</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Contact Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">How to Shop on Shopmart</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Delivery Timelines</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Return & Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">ABOUT THE STORE</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">About Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Admin Delivery Hubs</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Privacy Notice</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Flash Sale Schedule</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">SECURE PAYMENT</h6>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-sm-start mb-3">
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-credit-card-2-back me-1 text-warning"></i> Mastercard</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-wallet2 me-1 text-warning"></i> Visa</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-bank me-1 text-warning"></i> Transfer</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-success me-1"></i> All payment gateways are direct-to-admin encrypted checkout logs.</p>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">CONNECT WITH US</h6>
+                <div class="d-flex justify-content-center justify-content-sm-start gap-3 fs-5 mb-3">
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-2 small d-inline-block">ADMIN STORE FRONT</span>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row align-items-center text-center small text-light-50">
+            <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 SHOPMART E-Commerce. Developed cleanly via Bootstrap 5 Frameworks.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0 text-muted" style="font-size: 0.75rem;">All administrative inventory updates are controlled from an isolated dashboard console.</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // SweetAlert Test on clicking "Add New Product"
+        document.getElementById('btnNewProduct').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Add New Store Item',
+                text: 'This feature will display a product creation form modal next!',
+                icon: 'info',
+                confirmButtonColor: '#ffc107' // Matching Bootstrap warning color
+            });
+        });
+
+        // SweetAlert Test for Sales Analytics
+        document.getElementById('btnViewSales').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Admin Analytics Dashboard',
+                text: 'Chart.js visualizations will load inside this wrapper.',
+                icon: 'success',
+                confirmButtonColor: '#212529'
+            });
+        });
+    </script>
+
+    <script>
+        // 1. INLINE INTERACTIVE INVENTORY CREATOR FORM MODAL FRAMEWORK
+document.getElementById('btnAdminLaunchCreateProductModal').addEventListener('click', function() {
+    Swal.fire({
+        title: '<i class="bi bi-box-seam-fill text-warning me-1.5"></i> Initialize New Product Token',
+        html: `
+            <div class="text-start small p-1 d-flex flex-column gap-2.5 font-sans-serif">
+                <div>
+                    <label class="form-label text-muted fw-bold text-uppercase mb-1" style="font-size:0.65rem;">Item Nomenclature</label>
+                    <input type="text" id="modalCreateName" class="form-control bg-light border-light-subtle text-dark" placeholder="e.g. UltraWide Gaming Monitor 34\"">
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label text-muted fw-bold text-uppercase mb-1" style="font-size:0.65rem;">Unit Valuation Price ($)</label>
+                        <input type="number" id="modalCreatePrice" class="form-control bg-light border-light-subtle text-dark" placeholder="299.99">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label text-muted fw-bold text-uppercase mb-1" style="font-size:0.65rem;">Initial Stock Margin</label>
+                        <input type="number" id="modalCreateStock" class="form-control bg-light border-light-subtle text-dark" placeholder="50">
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label text-muted fw-bold text-uppercase mb-1" style="font-size:0.65rem;">Taxonomy Category Assignment</label>
+                    <select id="modalCreateCategory" class="form-select bg-light border-light-subtle text-dark">
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Apparel">Apparel</option>
+                        <option value="Smart Home">Smart Home</option>
+                    </select>
+                </div>
+            </div>
+        `,
+        showCancelButton: true,
+        confirmButtonColor: '#ffc107',
+        confirmButtonText: 'Deploy Stock Item',
+        cancelButtonColor: '#6c757d',
+        cancelButtonText: 'Abort',
+        focusConfirm: false,
+        customClass: { popup: 'rounded-4 border-0 text-start' },
+        preConfirm: () => {
+            const name = document.getElementById('modalCreateName').value;
+            const price = document.getElementById('modalCreatePrice').value;
+            const stock = document.getElementById('modalCreateStock').value;
+            const category = document.getElementById('modalCreateCategory').value;
+            
+            if (!name || !price || !stock) {
+                Swal.showValidationMessage('Please populate all credential metrics before deployment.');
+                return false;
+            }
+            return { name, price, stock, category };
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const newSkuNode = `#PROD-${Math.floor(100 + Math.random() * 900)}-NEW`;
+            
+            // Asynchronously append new dataset array item directly into active DOM viewport tables
+            const targetTableBody = document.getElementById('adminProductsRegistryTableBody');
+            const rowContainerMarkup = document.createElement('tr');
+            rowContainerMarkup.className = "product-matrix-row-item animate-fade-in";
+            rowContainerMarkup.innerHTML = `
+                <td class="fw-bold text-warning">${newSkuNode}</td>
+                <td>
+                    <div class="d-flex align-items-center gap-2.5">
+                        <img src="https://picsum.photos/50/50?random=${Math.floor(Math.random()*100)}" class="rounded border border-light-subtle" style="width: 38px; height: 38px; object-fit: cover;">
+                        <div>
+                            <h6 class="mb-0 text-dark small fw-bold font-sans-serif">${result.value.name}</h6>
+                            <span class="text-muted x-small d-block" style="font-size:0.68rem;">Brand Identity: Direct Provision</span>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="badge bg-success-subtle text-success px-2 py-0.5 rounded fw-bold" style="font-size:0.7rem;">${result.value.stock} UNITS</span></td>
+                <td class="fw-bold">$${parseFloat(result.value.price).toFixed(2)}</td>
+                <td><span class="badge bg-light text-dark border border-light-subtle">${result.value.category}</span></td>
+                <td class="text-end">
+                    <div class="d-inline-flex gap-1">
+                        <button class="btn btn-sm btn-outline-dark py-1 px-2.5 btn-admin-product-edit" data-sku="${newSkuNode}" data-name="${result.value.name}" data-price="${result.value.price}">Edit</button>
+                        <button class="btn btn-sm btn-outline-danger py-1 px-2 btn-admin-product-purge" data-sku="${newSkuNode}"><i class="bi bi-trash3"></i></button>
+                    </div>
+                </td>
+            `;
+            targetTableBody.prepend(rowContainerMarkup);
+            
+            Swal.fire({
+                toast: true, position: 'top-end', icon: 'success',
+                title: 'New product tracking node initialized.', showConfirmButton: false, timer: 2000
+            });
+        }
+    });
+});
+
+// 2. PRODUCT MATRIX CELL DATA INTERACTIVE MODIFIER UTILITY
+document.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('btn-admin-product-edit')) {
+        const targetSku = e.target.getAttribute('data-sku');
+        const currentName = e.target.getAttribute('data-name');
+        const currentPrice = e.target.getAttribute('data-price');
+        
+        Swal.fire({
+            title: `Modify Matrix: ${targetSku}`,
+            html: `
+                <div class="text-start small p-1 font-sans-serif">
+                    <div class="mb-2.5">
+                        <label class="form-label text-muted fw-bold mb-1" style="font-size:0.65rem;">PRODUCT NOMENCLATURE</label>
+                        <input type="text" id="modalEditName" class="form-control bg-light" value="${currentName}">
+                    </div>
+                    <div>
+                        <label class="form-label text-muted fw-bold mb-1" style="font-size:0.65rem;">UNIT VALUATION COST ($)</label>
+                        <input type="number" id="modalEditPrice" class="form-control bg-light" value="${currentPrice}">
+                    </div>
+                </div>
+            `,
+            showCancelButton: true,
+            confirmButtonColor: '#212529',
+            confirmButtonText: 'Commit Ledger Changes',
+            cancelButtonColor: '#6c757d'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                Swal.fire({
+                    toast: true, position: 'bottom-start', icon: 'success',
+                    title: 'Database values overwritten safely.', showConfirmButton: false, timer: 1500
+                });
+            }
+        });
+    }
+});
+
+// 3. PRODUCT LEDGER MATRIX REMOVAL INSTANCE DELEGATOR
+document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest('.btn-admin-product-purge')) {
+        const actionBtn = e.target.closest('.btn-admin-product-purge');
+        const targetedSku = actionBtn.getAttribute('data-sku');
+        const processingRowItem = actionBtn.closest('tr');
+        
+        Swal.fire({
+            title: 'Purge target registration array?',
+            text: `Confirming this action completely unlinks product reference vector ${targetedSku} from matching customer catalog views.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Confirm Irreversible Purge'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                processingRowItem.classList.add('animate-fade-out');
+                setTimeout(() => { processingRowItem.remove(); }, 400);
+                
+                Swal.fire({
+                    toast: true, position: 'top-end', icon: 'info',
+                    title: 'Inventory mapping detached.', showConfirmButton: false, timer: 1500
+                });
+            }
+        });
+    }
+});
+
+// 4. CLIENT SIDE REGISTRY ROW FILTER SEARCH MATRIX
+document.getElementById('searchProductsMatrixInput').addEventListener('keyup', function() {
+    const filterQueryToken = this.value.toLowerCase();
+    document.querySelectorAll('#adminProductsRegistryTableBody tr').forEach(row => {
+        const textContentBlob = row.textContent.toLowerCase();
+        row.style.display = textContentBlob.includes(filterQueryToken) ? '' : 'none';
+    });
+});
+
+// 5. ISOLATED DEMO TRIGGER: FILTER LOW STOCK ALERTS ONLY
+document.getElementById('filterLowStockBtn').addEventListener('click', function() {
+    this.classList.toggle('active');
+    const displayOnlyLowStock = this.classList.contains('active');
+    
+    document.querySelectorAll('#adminProductsRegistryTableBody tr').forEach(row => {
+        if (displayOnlyLowStock) {
+            row.style.display = row.querySelector('.bi-exclamation-triangle-fill') ? '' : 'none';
+        } else {
+            row.style.display = '';
+        }
+    });
+});
+    </script>

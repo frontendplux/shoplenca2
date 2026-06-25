@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumia Inspired E-Commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        /* Applying Google Font globally without custom styling layout */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-warning text-dark text-center py-1 small fw-bold shadow-sm">
+        <i class="bi bi-star-fill me-1"></i> Only Verified Admin Products. Free Delivery on Select Items!
+    </div>
+
+    <header class="bg-white sticky-top shadow-sm py-3">
+        <div class="container-xl">
+            <div class="row align-items-center gy-2">
+                
+                <div class="col-6 col-md-2 order-1">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark fw-bolder fs-3 tracking-tight">
+                        <span class="text-warning">SHOP</span>MART
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-6 order-3 order-md-2">
+                    <form class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="search" class="form-control bg-light border-start-0 ps-0 text-dark" placeholder="Search products, brands and categories..." aria-label="Search">
+                        <button class="btn btn-warning px-4 fw-bold text-white shadow-sm" type="submit">SEARCH</button>
+                    </form>
+                </div>
+
+                <div class="col-6 col-md-4 order-2 order-md-3 text-end d-flex align-items-center justify-content-end gap-3">
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle border-0 fw-medium d-flex align-items-center gap-1" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-fill-gear fs-5 text-warning"></i>
+                            <span class="d-none d-lg-inline">Admin Panel</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="adminDropdown">
+                            <li><h6 class="dropdown-header">Store Management</h6></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnNewProduct"><i class="bi bi-plus-circle me-2 text-success"></i>Add New Product</a></li>
+                            <li><a class="dropdown-item py-2" href="#"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i>Manage Inventory</a></li>
+                            <li><a class="dropdown-item py-2" href="#" id="btnViewSales"><i class="bi bi-graph-up me-2 text-info"></i>Sales Analytics</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="dropdown d-none d-sm-inline">
+                        <button class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-1" type="button" id="helpDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-question-circle fs-5"></i>
+                            <span class="d-none d-lg-inline">Help</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="helpDropdown">
+                            <li><a class="dropdown-item" href="#">FAQs</a></li>
+                            <li><a class="dropdown-item" href="#">Track Order</a></li>
+                            <li><a class="dropdown-item" href="#">Contact Support</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="btn btn-light bg-transparent border-0 fw-medium d-flex align-items-center gap-2 position-relative text-dark text-decoration-none">
+                        <i class="bi bi-cart3 fs-5 text-warning"></i>
+                        <span class="d-none d-lg-inline">Cart</span>
+                        <span class="position-absolute top-0 start-50 translate-middle-x badge rounded-pill bg-danger small">
+                            0
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ADMINISTRATIVE CENTRAL OPERATIONS DASHBOARD WORKSPACE -->
+<main class="container-xl my-4" id="admin-operations-hub">
+    <div class="row g-4">
+        
+        <!-- 1. LEFT COLUMN: PERSISTENT CONTROLS & MANAGEMENT NAVIGATION (25%) -->
+        <div class="col-xl-3 col-lg-4">
+            <div class="d-flex flex-column gap-3 sticky-top" style="top: 24px; z-index: 1020;">
+                
+                <!-- Admin Identity Badge -->
+                <div class="bg-dark text-white rounded-4 shadow-sm p-3.5 border border-dark d-flex align-items-center gap-3">
+                    <div class="position-relative">
+                        <div class="bg-warning text-dark rounded-circle fw-bold d-flex align-items-center justify-content-center border border-2 border-dark" style="width: 48px; height: 48px; font-size: 1.1rem;">
+                            AD
+                        </div>
+                        <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-dark rounded-circle p-1" title="System Online Node"></span>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-white mb-0 small">Admin Operator #02</h6>
+                        <span class="text-warning font-monospace x-small fw-semibold" style="font-size:0.65rem; tracking-wider: 0.5px;">ROOT ACCESS LEVEL</span>
+                    </div>
+                </div>
+
+                <!-- Centralized Management Navigation Links -->
+                <div class="bg-white rounded-4 shadow-sm p-3 border border-light-subtle">
+                    <p class="text-muted fw-bold text-uppercase tracking-wider px-2 mb-2" style="font-size:0.65rem;">System Modules</p>
+                    <div class="d-flex flex-column gap-1" id="adminSidebarNavigationLinks">
+                        
+                        <!-- Core Hub -->
+                        <a href="#" class="nav-link-admin active p-2.5 rounded text-decoration-none d-flex align-items-center justify-content-between fw-semibold small" id="linkDashboardOverview">
+                            <span><i class="bi bi-grid-1x2-fill me-2.5"></i>Operations Hub</span>
+                            <i class="bi bi-chevron-right x-small opacity-50"></i>
+                        </a>
+
+                        <!-- Link 1: Products Management List -->
+                        <a href="#" class="nav-link-admin p-2.5 rounded text-decoration-none d-flex align-items-center justify-content-between fw-medium small text-dark" id="linkProductsManagement">
+                            <span><i class="bi bi-box-seam-fill me-2.5 text-muted"></i>Products Matrix List</span>
+                            <span class="badge bg-light text-dark font-monospace border border-light-subtle" style="font-size:0.65rem;">412 Items</span>
+                        </a>
+
+                        <!-- Link 2: Category Matrix List -->
+                        <a href="#" class="nav-link-admin p-2.5 rounded text-decoration-none d-flex align-items-center justify-content-between fw-medium small text-dark" id="linkCategoryManagement">
+                            <span><i class="bi bi-tags-fill me-2.5 text-muted"></i>Category Taxonomies</span>
+                            <span class="badge bg-light text-dark font-monospace border border-light-subtle" style="font-size:0.65rem;">24 Nodes</span>
+                        </a>
+
+                        <!-- Link 3: Sales Management -->
+                        <a href="#" class="nav-link-admin p-2.5 rounded text-decoration-none d-flex align-items-center justify-content-between fw-medium small text-dark" id="linkSalesManagement">
+                            <span><i class="bi bi-receipt-cutoff me-2.5 text-muted"></i>Sales Allocations</span>
+                            <span class="badge bg-warning-subtle text-warning font-monospace fw-bold" style="font-size:0.65rem;">12 Pending</span>
+                        </a>
+
+                        <!-- Link 4: Analysis & Reporting -->
+                        <a href="#" class="nav-link-admin p-2.5 rounded text-decoration-none d-flex align-items-center justify-content-between fw-medium small text-dark" id="linkAnalysisReporting">
+                            <span><i class="bi bi-graph-up-arrow me-2.5 text-muted"></i>Telemetry & Analysis</span>
+                            <i class="bi bi-lightning-fill text-warning x-small"></i>
+                        </a>
+
+                    </div>
+
+                    <hr class="my-3 border-light-subtle">
+
+                    <!-- System Actions -->
+                    <a href="#" class="p-2.5 rounded text-decoration-none text-danger small hover-bg-danger-subtle d-flex align-items-center gap-2 fw-bold" id="btnAdminSystemLogout">
+                        <i class="bi bi-power"></i> Terminate Admin Session
+                    </a>
+                </div>
+
+                <!-- Infrastructure Status Matrix -->
+                <div class="bg-light rounded-4 p-3 border border-light-subtle font-monospace text-muted" style="font-size: 0.7rem;">
+                    <div class="d-flex justify-content-between align-items-center mb-1.5">
+                        <span>API GATEWAY LATENCY:</span>
+                        <span class="text-success fw-bold">14ms (Optimal)</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>LEDGER REPLICATION:</span>
+                        <span class="text-success fw-bold">100% Synced</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 2. RIGHT COLUMN: DYNAMIC TELEMETRY & PERFORMANCE MAIN CANVAS (75%) -->
+        <div class="col-xl-9 col-lg-8" id="adminMainDisplayCanvas">
+            
+            <!-- HEADER SECTION -->
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4 animate-fade-in">
+                <div>
+                    <h4 class="fw-bolder text-dark mb-0">OPERATIONS OVERVIEW & ANALYTICS</h4>
+                    <p class="text-muted small mb-0">Real-time macro transaction indicators and core catalog matrix management configurations.</p>
+                </div>
+                <!-- Interactive Action Control Trigger -->
+                <div>
+                    <button class="btn btn-dark text-warning fw-bold small shadow-sm d-flex align-items-center gap-2 px-3 py-2 border-0" id="btnAdminGlobalRefresh">
+                        <i class="bi bi-arrow-clockwise font-weight-bold" id="refreshIconElement"></i> REFRESH TELEMETRY DATA
+                    </button>
+                </div>
+            </div>
+
+            <!-- PERFORMANCE TRACKING MACRO METRICS INFRASTRUCTURE ROW -->
+            <div class="row g-3 mb-4">
+                <!-- Total Gross Revenue Telemetry Node -->
+                <div class="col-md-4">
+                    <div class="bg-white p-3.5 rounded-4 shadow-sm border border-light-subtle h-100 position-relative overflow-hidden admin-metric-card">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-muted fw-bold text-uppercase tracking-wider" style="font-size:0.68rem;">Gross System Revenue</span>
+                            <span class="badge bg-success-subtle text-success x-small font-monospace">+18.4%</span>
+                        </div>
+                        <h4 class="fw-bolder text-dark m-0 font-monospace" id="metricGrossRevenueValue">$142,890.50</h4>
+                        <span class="text-muted x-small d-block mt-1" style="font-size:0.7rem;">Aggregated tracking ledger value (MTD)</span>
+                    </div>
+                </div>
+                <!-- Platform Checkout Conversion Ratio -->
+                <div class="col-md-4">
+                    <div class="bg-white p-3.5 rounded-4 shadow-sm border border-light-subtle h-100 position-relative overflow-hidden admin-metric-card">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-muted fw-bold text-uppercase tracking-wider" style="font-size:0.68rem;">Conversion Frequency</span>
+                            <span class="badge bg-warning-subtle text-warning x-small font-monospace">Target Match</span>
+                        </div>
+                        <h4 class="fw-bolder text-dark m-0 font-monospace">3.84%</h4>
+                        <span class="text-muted x-small d-block mt-1" style="font-size:0.7rem;">Session click-to-checkout sequence nodes</span>
+                    </div>
+                </div>
+                <!-- Average Basket Total allocation -->
+                <div class="col-md-4">
+                    <div class="bg-white p-3.5 rounded-4 shadow-sm border border-light-subtle h-100 position-relative overflow-hidden admin-metric-card">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-muted fw-bold text-uppercase tracking-wider" style="font-size:0.68rem;">Average Ticket Allocation</span>
+                            <span class="badge bg-info-subtle text-info x-small font-monospace">+$4.20 Loss Edge</span>
+                        </div>
+                        <h4 class="fw-bolder text-dark m-0 font-monospace">$112.40</h4>
+                        <span class="text-muted x-small d-block mt-1" style="font-size:0.7rem;">Net transaction payload volume density</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS DATA CHART SECTOR AND REAL-TIME LOG MATRIX ROW -->
+            <div class="row g-4 mb-4">
+                <!-- Data Performance Visualizer Canvas -->
+                <div class="col-12 col-xl-7">
+                    <div class="bg-white rounded-4 shadow-sm p-3.5 border border-light-subtle h-100">
+                        <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3">
+                            <h6 class="fw-bold text-dark text-uppercase small tracking-wider m-0">
+                                <i class="bi bi-graph-up text-warning me-1.5"></i> Sales Transaction Velocity Analysis
+                            </h6>
+                            <span class="badge bg-light text-muted font-monospace border border-light-subtle" style="font-size:0.65rem;">ROLLING 7 DAYS</span>
+                        </div>
+                        <!-- Canvas Node target for ChartJS Initialization -->
+                        <div class="position-relative w-100" style="height: 230px;">
+                            <canvas id="adminSalesTelemetryChartEngine"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Administrative Operations Ledger Alerts -->
+                <div class="col-12 col-xl-5">
+                    <div class="bg-white rounded-4 shadow-sm p-3.5 border border-light-subtle h-100">
+                        <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3">
+                            <h6 class="fw-bold text-dark text-uppercase small tracking-wider m-0">
+                                <i class="bi bi-activity text-warning me-1.5"></i> System Activity Logs
+                            </h6>
+                            <span class="spinner-grow spinner-grow-sm text-success" style="--bs-spinner-width: 8px; --bs-spinner-height: 8px;" role="status"></span>
+                        </div>
+                        
+                        <!-- High-Density Logs List -->
+                        <div class="d-flex flex-column gap-2.5 font-monospace" style="max-height: 235px; overflow-y: auto; font-size: 0.72rem;">
+                            <div class="p-2 bg-light border-start border-3 border-warning rounded-end">
+                                <span class="text-muted d-block mb-0.5">[07:02:14] STOCK ALERT WARNING</span>
+                                <p class="mb-0 text-dark fw-medium">Product ID #PROD-901 (Wireless Earbuds) fell below structural reserve margins (4 items left).</p>
+                            </div>
+                            <div class="p-2 bg-light border-start border-3 border-success rounded-end">
+                                <span class="text-muted d-block mb-0.5">[06:48:55] CLEARANCE DISPATCH</span>
+                                <p class="mb-0 text-dark fw-medium">Order verification routing complete for transaction segment node #SM-2026-9482 ($1,279.00).</p>
+                            </div>
+                            <div class="p-2 bg-light border-start border-3 border-info rounded-end">
+                                <span class="text-muted d-block mb-0.5">[05:12:01] REGISTRY CATEGORY ADDED</span>
+                                <p class="mb-0 text-dark fw-medium">New catalog node matrix configured: Home Automation Smart Devices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILED TRACKING LIST TABLE INJECTION CANVAS AREA -->
+            <div class="bg-white rounded-4 shadow-sm p-3.5 border border-light-subtle text-start" id="adminContextualDynamicContainer">
+                <div class="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3">
+                    <h6 class="fw-bold text-dark text-uppercase small tracking-wider m-0" id="contextualContainerTitle">
+                        <i class="bi bi-shield-check text-warning me-1.5"></i> Live System Order Queue Allocations
+                    </h6>
+                    <button class="btn btn-sm btn-light border border-light-subtle font-monospace text-muted" style="font-size: 0.68rem;" id="btnExportContextualTableData">
+                        <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export Data Ledger
+                    </button>
+                </div>
+                
+                <!-- Table View Injector Port -->
+                <div class="table-responsive" id="adminContextualViewTablePort">
+                    <table class="table table-hover align-middle border-0 small mb-0">
+                        <thead class="table-light text-muted x-small uppercase fw-bold" style="font-size:0.68rem;">
+                            <tr>
+                                <th class="border-0">ORDER REF</th>
+                                <th class="border-0">OPERATOR CUSTOMER COORD</th>
+                                <th class="border-0">ITEMS COUNT</th>
+                                <th class="border-0">REVENUE payload</th>
+                                <th class="border-0 text-end">SYSTEM RESPONSE</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-dark font-monospace" style="font-size:0.78rem;">
+                            <tr>
+                                <td class="fw-bold text-warning">#SM-2026-9482</td>
+                                <td class="text-dark fw-medium">customer@shopmart.com</td>
+                                <td>5 Units Allocated</td>
+                                <td class="fw-bold text-dark">$1,279.00</td>
+                                <td class="text-end"><button class="btn btn-sm btn-dark py-0.5 px-2.5 btn-admin-action-process" data-ref="#SM-2026-9482">Execute Dispatch</button></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-dark">#SM-2026-8910</td>
+                                <td class="text-dark fw-medium">j.doe@networknode.org</td>
+                                <td>1 Unit Allocated</td>
+                                <td class="fw-bold text-dark">$45.00</td>
+                                <td class="text-end"><span class="badge bg-success text-white py-1 px-2.5 rounded-pill fw-bold">DISPATCH DISPATCHED</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-dark">#SM-2026-7741</td>
+                                <td class="text-dark fw-medium">billing@vaultlogistics.io</td>
+                                <td>3 Units Allocated</td>
+                                <td class="fw-bold text-dark">$310.50</td>
+                                <td class="text-end"><span class="badge bg-secondary text-white py-1 px-2.5 rounded-pill fw-bold">ARCHIVED RECORD</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- BACKEND CUSTOM PRESENTATION EMBED STYLING -->
+<style>
+    .nav-link-admin { transition: all 0.2s ease-in-out; border: 1px solid transparent; }
+    .nav-link-admin:hover { background-color: var(--bs-light); border-color: var(--bs-light-border-subtle); color: var(--bs-warning) !important; }
+    .nav-link-admin.active { background-color: var(--bs-dark) !important; color: var(--bs-warning) !important; border-color: var(--bs-dark); }
+    .admin-metric-card { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .admin-metric-card:hover { transform: translateY(-3px); }
+</style>
+
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container-xl">
+        
+        <div class="row align-items-center pb-4 mb-4 border-bottom border-secondary gy-3 text-center text-md-start">
+            <div class="col-md-6">
+                <h5 class="fw-bold text-warning mb-1">New to SHOPMART?</h5>
+                <p class="text-light-50 small mb-0">Subscribe to our admin newsletter to get updates on verified restocks and exclusive clearance drops.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="input-group" id="newsletterForm">
+                    <input type="email" class="form-control bg-secondary bg-opacity-25 border-secondary text-white small" placeholder="Enter E-mail Address" aria-label="E-mail" required>
+                    <button class="btn btn-warning text-white fw-bold px-4" type="submit">MALE</button>
+                    <button class="btn btn-outline-warning fw-bold px-4" type="submit">FEMALE</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-4 text-center text-sm-start">
+            
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">LET US HELP YOU</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Help Center</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Contact Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">How to Shop on Shopmart</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Delivery Timelines</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Return & Refund Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">ABOUT THE STORE</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-light-50">
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">About Us</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Admin Delivery Hubs</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Terms & Conditions</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Privacy Notice</a></li>
+                    <li><a href="#" class="text-reset text-decoration-none hover-warning">Flash Sale Schedule</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">SECURE PAYMENT</h6>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-sm-start mb-3">
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-credit-card-2-back me-1 text-warning"></i> Mastercard</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-wallet2 me-1 text-warning"></i> Visa</span>
+                    <span class="badge bg-secondary bg-opacity-25 p-2 px-3 border border-secondary text-white small"><i class="bi bi-bank me-1 text-warning"></i> Transfer</span>
+                </div>
+                <p class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-success me-1"></i> All payment gateways are direct-to-admin encrypted checkout logs.</p>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3">
+                <h6 class="text-uppercase fw-bold text-warning mb-3 small tracking-wider">CONNECT WITH US</h6>
+                <div class="d-flex justify-content-center justify-content-sm-start gap-3 fs-5 mb-3">
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white hover-warning"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-2 small d-inline-block">ADMIN STORE FRONT</span>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row align-items-center text-center small text-light-50">
+            <div class="col-md-6 text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 SHOPMART E-Commerce. Developed cleanly via Bootstrap 5 Frameworks.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p class="mb-0 text-muted" style="font-size: 0.75rem;">All administrative inventory updates are controlled from an isolated dashboard console.</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // SweetAlert Test on clicking "Add New Product"
+        document.getElementById('btnNewProduct').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Add New Store Item',
+                text: 'This feature will display a product creation form modal next!',
+                icon: 'info',
+                confirmButtonColor: '#ffc107' // Matching Bootstrap warning color
+            });
+        });
+
+        // SweetAlert Test for Sales Analytics
+        document.getElementById('btnViewSales').addEventListener('click', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Admin Analytics Dashboard',
+                text: 'Chart.js visualizations will load inside this wrapper.',
+                icon: 'success',
+                confirmButtonColor: '#212529'
+            });
+        });
+    </script>
+
+    <script>
+        // 1. CHARTJS PERFORMANCE TELEMETRY INITIALIZATION GRAPH ENGINE
+const ctxTelemetryCanvas = document.getElementById('adminSalesTelemetryChartEngine');
+let adminTelemetryChartInstance = null;
+
+if (ctxTelemetryCanvas) {
+    adminTelemetryChartInstance = new Chart(ctxTelemetryCanvas, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Gross Processing Payload Volume ($)',
+                data: [12400, 19800, 15600, 24500, 22100, 28900, 19500],
+                borderColor: '#ffc107',
+                backgroundColor: 'rgba(255, 193, 7, 0.06)',
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 3,
+                pointBackgroundColor: '#212529'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false }, ticks: { font: { family: 'monospace', size: 10 } } },
+                y: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { family: 'monospace', size: 10 } } }
+            }
+        }
+    });
+}
+
+// 2. MANAGEMENT LINKS INTERACTION DELEGATOR SWITCHES
+const navigationModuleHooks = {
+    linkProductsManagement: {
+        title: '<i class="bi bi-box-seam-fill text-warning me-1.5"></i> Products Catalog Matrix List',
+        html: `
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle border-0 small mb-0">
+                    <thead class="table-light text-muted x-small fw-bold">
+                        <tr><th>PROD CODE</th><th>PRODUCT NAME PARAMETER</th><th>STOCK MARGIN</th><th>UNIT VALUE</th><th>SETTING</th></tr>
+                    </thead>
+                    <tbody class="text-dark font-monospace" style="font-size:0.75rem;">
+                        <tr><td class="fw-bold">#PROD-901</td><td>Wireless Audio Earbuds X7</td><td><span class="text-danger fw-bold">4 Left (Low)</span></td><td>$129.00</td><td><button class="btn btn-sm btn-outline-dark py-0 px-2 btn-admin-edit">Edit</button></td></tr>
+                        <tr><td class="fw-bold">#PROD-441</td><td>Smart Fitness Tracker V4</td><td>142 Units Stable</td><td>$89.50</td><td><button class="btn btn-sm btn-outline-dark py-0 px-2 btn-admin-edit">Edit</button></td></tr>
+                        <tr><td class="fw-bold">#PROD-102</td><td>Ergonomic Office Mesh Chair</td><td>18 Units Stable</td><td>$245.00</td><td><button class="btn btn-sm btn-outline-dark py-0 px-2 btn-admin-edit">Edit</button></td></tr>
+                    </tbody>
+                </table>
+            </div>`
+    },
+    linkCategoryManagement: {
+        title: '<i class="bi bi-tags-fill text-warning me-1.5"></i> Category Taxonomies Matrix',
+        html: `
+            <div class="table-responsive">
+                <table class="table table-hover align-middle border-0 small mb-0">
+                    <thead class="table-light text-muted x-small fw-bold">
+                        <tr><th>NODE INDEX</th><th>CATEGORY NOMENCLATURE</th><th>ITEMS COUNT</th><th>LEDGER PATH</th></tr>
+                    </thead>
+                    <tbody class="text-dark font-monospace" style="font-size:0.75rem;">
+                        <tr><td class="fw-bold">#CAT-01</td><td>Personal Electronics Devices</td><td>184 Products</td><td>/catalog/electronics</td></tr>
+                        <tr><td class="fw-bold">#CAT-02</td><td>Home Automation Appliances</td><td>92 Products</td><td>/catalog/home-smart</td></tr>
+                        <tr><td class="fw-bold">#CAT-03</td><td>Office Infrastructure Systems</td><td>136 Products</td><td>/catalog/office-mesh</td></tr>
+                    </tbody>
+                </table>
+            </div>`
+    },
+    linkSalesManagement: {
+        title: '<i class="bi bi-receipt-cutoff text-warning me-1.5"></i> Open Sales Allocation Queue',
+        html: `
+            <div class="table-responsive">
+                <table class="table table-hover align-middle border-0 small mb-0">
+                    <thead class="table-light text-muted x-small fw-bold">
+                        <tr><th>TX INDEX</th><th>REGISTRY USER</th><th>PAYMENT CAPTURED</th><th>STATUS VECTOR</th></tr>
+                    </thead>
+                    <tbody class="text-dark font-monospace" style="font-size:0.75rem;">
+                        <tr><td class="fw-bold text-warning">#SM-2026-9482</td><td>customer@shopmart.com</td><td><strong>$1,279.00</strong></td><td><span class="badge bg-warning text-dark font-weight-bold">AWAITING DISPATCH</span></td></tr>
+                        <tr><td class="fw-bold">#SM-2026-9501</td><td>alpha.node@logistics.net</td><td><strong>$420.00</strong></td><td><span class="badge bg-info text-dark font-weight-bold">CREDIT CHECK</span></td></tr>
+                    </tbody>
+                </table>
+            </div>`
+    },
+    linkAnalysisReporting: {
+        title: '<i class="bi bi-graph-up-arrow text-warning me-1.5"></i> Advanced Telemetry Analysis Logs',
+        html: `
+            <div class="p-3 bg-light rounded font-monospace border border-light-subtle" style="font-size:0.75rem;">
+                <p class="mb-2 text-dark"><strong>Active Node Server Clustering Status:</strong> 3 Online (Load Balanced 33%)</p>
+                <p class="mb-2 text-dark"><strong>Cart Abandonment Matrix Ratio:</strong> 64.2% Rolling 24-Hour Mean</p>
+                <p class="mb-0 text-dark"><strong>Database Sharding Target Pool:</strong> Shard_A (West_Corridor) utilized at 42.1% total data vault allocation parameters.</p>
+            </div>`
+    }
+};
+
+// Wire Click Interceptors Across Sidebar Nav Nodes
+document.querySelectorAll('#adminSidebarNavigationLinks .nav-link-admin').forEach(navLink => {
+    navLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (this.id === 'linkDashboardOverview') {
+            location.reload(); // Simple refresh reset routine straight back to core view map
+            return;
+        }
+
+        // Toggle Visual Component Active State Highlight CSS
+        document.querySelectorAll('#adminSidebarNavigationLinks .nav-link-admin').forEach(el => el.classList.remove('active'));
+        this.classList.add('active');
+
+        const structuralConfigTarget = navigationModuleHooks[this.id];
+        if (structuralConfigTarget) {
+            document.getElementById('contextualContainerTitle').innerHTML = structuralConfigTarget.title;
+            document.getElementById('adminContextualViewTablePort').innerHTML = structuralConfigTarget.html;
+            
+            // Instantly smoothly snap focus directly down to structural modifications table zone
+            document.getElementById('adminContextualDynamicContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
+});
+
+// 3. SECURE ACTION TRANSACTION PROCESSING INTERCEPTOR MODAL
+document.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('btn-admin-action-process')) {
+        const targetedTxRef = e.target.getAttribute('data-ref');
+        
+        Swal.fire({
+            title: 'Execute Dispatch Processing Layer?',
+            text: `This action commits transaction profile node ${targetedTxRef} to delivery carriers.`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#ffc107',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Deploy Cargo Manifest',
+            customClass: { popup: 'rounded-4 border-0' }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                e.target.className = "badge bg-success text-white py-1 px-2.5 rounded-pill fw-bold border-0";
+                e.target.innerHTML = "DISPATCH DISPATCHED";
+                e.target.disabled = true;
+                
+                Swal.fire({
+                    toast: true, position: 'top-end', icon: 'success',
+                    title: 'Dispatched token payload safely transmitted.', showConfirmButton: false, timer: 2000
+                });
+            }
+        });
+    }
+});
+
+// 4. GLOBAL OPERATIONAL REFRESH LOADER SIMULATOR
+const refreshTriggerElement = document.getElementById('btnAdminGlobalRefresh');
+if (refreshTriggerElement) {
+    refreshTriggerElement.addEventListener('click', function() {
+        const refreshIconNode = document.getElementById('refreshIconElement');
+        refreshIconNode.classList.add('bi-spin'); // Optional custom continuous rotate tracking mapping
+        this.classList.add('disabled');
+        
+        setTimeout(() => {
+            this.classList.remove('disabled');
+            refreshIconNode.classList.remove('bi-spin');
+            
+            // Randomly simulate fresh live data entry mutations into metrics
+            const randomRevenueValue = (140000 + Math.random() * 5000).toFixed(2);
+            document.getElementById('metricGrossRevenueValue').innerText = `$${parseFloat(randomRevenueValue).toLocaleString()}`;
+            
+            Swal.fire({
+                toast: true, position: 'bottom-end', icon: 'info',
+                title: 'Live ledger telemetry data re-synced successfully.', showConfirmButton: false, timer: 1500
+            });
+        }, 1000);
+    });
+}
+
+// ScrollReveal Transition Orchestrations Setup Allocation Framework
+ScrollReveal().reveal('.admin-metric-card', { interval: 80, duration: 500, origin: 'top', distance: '10px' });
+ScrollReveal().reveal('#adminContextualDynamicContainer', { delay: 150, duration: 550, origin: 'bottom', distance: '15px' });
+    </script>
